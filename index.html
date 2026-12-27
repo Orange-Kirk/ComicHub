@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ComicHub · 剧本校对</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="src/episode-parser.js"></script>
+  <script defer src="src/workspace.js"></script>
+</head>
+<body>
+  <header>
+    <strong>ComicHub</strong>
+    <span>离线剧本校对</span>
+    <a href="README.zh-CN.md">使用说明</a>
+  </header>
+  <main>
+    <section id="editor">
+      <div class="row">
+        <h1><label for="script">剧本原文</label></h1>
+        <button id="restore">恢复示例</button>
+      </div>
+      <p class="hint">请粘贴中文剧本。内容只在本页处理，请另行保存原稿。</p>
+      <textarea id="script" autocomplete="off" spellcheck="false" autocorrect="off" translate="no" placeholder="第一集&#10;1-1 日 内 修伞铺&#10;人物：店主&#10;店主：请进。">
+第一集：失物
+1-1 清晨 外 街角
+人物：阿禾、店主
+【字幕：初夏】
+△细雨落在一排收起的伞上。
+阿禾：这把蓝伞能修吗？
+店主：（转动伞柄）这儿刻着一个地址。
+
+1-2 日 内 修伞铺
+人物：店主
+△店主用铅笔把刻痕拓在纸上。
+店主：和这间店的门牌一样。
+
+第二集：归还
+2-1 傍晚 内/外 店门口
+人物：阿禾、店主
+△阿禾推开门，把一张旧照片放在柜台上。
+阿禾：照片里撑伞的，是您吗？
+店主：（笑）你找到了我的第一把伞。
+</textarea>
+      <div class="row">
+        <span id="count"></span>
+        <button class="primary" id="export">导出 JSON</button>
+      </div>
+    </section>
+    <section id="review" aria-labelledby="heading">
+      <h2 id="heading">分场清单</h2>
+      <p id="summary" aria-live="polite"></p>
+      <div id="report"></div>
+    </section>
+  </main>
+  <footer>
+    <span>基于 kankan-creator 的中文剧本解析器</span>
+    <a href="NOTICE.md">来源及修改</a>
+    <a href="LICENSE">AGPL-3.0-or-later</a>
+    <a href="https://github.com/centurynewusainc-stack/ComicHub" rel="noreferrer">完整源码 ↗</a>
+  </footer>
+</body>
+</html>
